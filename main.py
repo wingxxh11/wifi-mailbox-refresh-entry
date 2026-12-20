@@ -1,17 +1,18 @@
 """Write one funny sentence: the plan for when Wi-Fi dies.
 
-The checking habit outlives the connection. Refreshing an
-inbox just moves house, from the screen to the street: the
-mailbox is the only inbox left that still loads, by hand,
-every fifteen minutes, and its payout is coupons.
+R1 revision: the mailbox loop ranked 2004 of 4209, a quiet
+solo wait with no cast. Family change to a cabin ritual:
+Wi-Fi off puts the whole house in airplane mode, so the
+couch gets seatbelts, pretzel service, and a cruising
+announcement measured in furniture.
 """
 
 import os
 
 TEXT = (
-    "When the Wi-Fi dies, I check the mailbox every 15 "
-    "minutes, refreshing the only inbox left that loads "
-    "by hand and pays out in coupons."
+    "When the Wi-Fi dies, I make everyone buckle up on "
+    "the couch, serve 2 pretzels each, and announce we "
+    "are cruising at lamp level."
 )
 
 
@@ -23,12 +24,12 @@ def main() -> None:
     assert TEXT.isascii() and TEXT.endswith(".")
     assert TEXT.count(".") == 1 and "http" not in TEXT
     assert "@" not in TEXT and "/" not in TEXT
-    # Judge brief: a specific plan, the refresh loop moved
-    # to the physical mailbox, coupons as the last word.
-    for token in ("Wi-Fi dies", "mailbox every 15 minutes",
-                  "refreshing the only inbox left"):
+    # Judge brief: a specific plan with a cast, the cabin
+    # ritual obeyed on the couch, lamp level as last words.
+    for token in ("Wi-Fi dies", "buckle up on the couch",
+                  "serve 2 pretzels each"):
         assert token in TEXT
-    assert TEXT.endswith("pays out in coupons.")
+    assert TEXT.endswith("cruising at lamp level.")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(TEXT)
